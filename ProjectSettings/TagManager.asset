@@ -14,6 +14,7 @@ TagManager:
   - Jane
   - Timmy
   - Pope
+  - Obstacle
   layers:
   - Default
   - TransparentFX
