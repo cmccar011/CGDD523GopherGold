@@ -1,11 +1,10 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Splines;
+using Unity.Mathematics;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Mathematics;
-using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.Splines;
 
 [RequireComponent(typeof(Rigidbody))]
 public class MinecartController : MonoBehaviour
@@ -21,7 +20,7 @@ public class MinecartController : MonoBehaviour
 
     [Header("Lane Setup")]
     [SerializeField] private string ignoreNameContains = "Reference"; //Splines whose name contains this text are ignored
-    
+
     [SerializeField] private float laneZTolerance = 0.1f;//splines within this Z distance of each other are treated as the same lane; keep this smaller than the gap between lanes
 
     [SerializeField] private int startLane = -1; //pick the lane nearest this cart's starting z (so -1)
@@ -31,26 +30,26 @@ public class MinecartController : MonoBehaviour
 
     [Header("Movement Settings")]
     [SerializeField] private float maxSpeed = 25f;
-    
+
     [SerializeField] private float acceleration = 15f;
-    
+
     [SerializeField] private float deceleration = 10f;
 
     [Header("Jump Settings")]
 
     [SerializeField] private float jumpImpulse = 12f; //jump launches perpendicular to track surface; on a slope it pushes away from it to look more natural
-    
+
     [SerializeField] private float baseGravity = -25f;
-    
+
     [SerializeField] private float fallGravityMultiplier = 1.8f;
 
     [Header("Jump Rotation")]
 
     [SerializeField, Range(0f, 1f)] private float airTiltAmount = 0.6f; //tilt value, follows an arc when falling (0 stays the way it left the track, 1 fully points along its direction)
-    
+
 
     [SerializeField] private float airRotateSpeed = 7f; //how fast the tilt happens (higher = more snappeh)
-    
+
     [Tooltip("How quickly the cart rotates to match the track on the ground. Also smooths the landing. Lower = softer, higher = rigid.")]
     [SerializeField] private float groundAlignSpeed = 25f; //speed the cart rotates to match the track and smooths the landing. (# lower = softer, higher = sharper)
 
@@ -59,28 +58,28 @@ public class MinecartController : MonoBehaviour
     [SerializeField] private float surfaceOffset = 0f; //height of cart when riding
 
     [SerializeField] private float minSnapDistance = 1.5f; //safety for ensuring a snap (solved bug with falling through ground randomly)
-    
+
     [SerializeField] private float maxFallSpeed = 45f; //helped with falling through ground from falling too quick and clipping
 
     [SerializeField] private float killDepth = 25f; //respawn if you're below this point (!!TEMP for playtesting!!)
 
     [SerializeField] private bool flipSurfaceNormal = false; //safety for spline traversal
-    
+
     [SerializeField] private int nearestResolution = 64;
-    
+
     [SerializeField] private int nearestIterations = 4;
 
     [Header("Lane Switching (Up & Down Input)")]
     [SerializeField] private bool upGoesToHigherZ = true;
-    
+
     [SerializeField] private float switchDuration = 0.2f;
 
     [SerializeField] private float hopHeight = 0.25f; //spline hop landing shmovement
-    
+
     [SerializeField] private float maxHorizontalGap = 1.5f; // check for neighboring lane horizontally
     [Tooltip("...and within this vertical distance of the cart.")]
     [SerializeField] private float maxVerticalGap = 3f; //vertical check for neighboring lane
-    
+
     [SerializeField] private float inputThreshold = 0.6f; //timing for input
 
     [Header("Stun")]
@@ -102,6 +101,7 @@ public class MinecartController : MonoBehaviour
     public bool IsBoosting => boostTimer > 0f;
     public float LaneZ => lanes.Count > 0 ? lanes[currentLane].z : transform.position.z;
     public float CurrentSpeed => currentSpeed;
+    public int CurrentLane => currentLane;
     public CartStatus Status => status;
     public Transform VisualRoot => visualRoot != null ? visualRoot : transform.root;
     public static readonly List<MinecartController> All = new List<MinecartController>();
@@ -148,8 +148,6 @@ public class MinecartController : MonoBehaviour
     private float prevMoveY;
     private bool jumpPressed;
 
-    public bool isStarted = false; 
-
     UnityEvent playerJoin;
 
     [Header("Rolling Audio")]
@@ -186,24 +184,6 @@ public class MinecartController : MonoBehaviour
         All.Remove(this);
     }
 
-    //Start game scripit 
-    public void StartGame()
-    {
-        Gopher currentPlayer = new Gopher();
-
-        isStarted = true;
-
-        print(CharacterSelection.instance.activeRacers);
-
-        gameObject.GetComponent<PlayerInputManager>().enabled = false;
-        this.enabled = false;
-        SceneManager.LoadScene(1);
-    }
-
-    public void OnStartGame()
-    {
-        StartGame();
-    }
     private void BuildLanes()
     {
         lanes.Clear();
@@ -225,7 +205,7 @@ public class MinecartController : MonoBehaviour
             }
             lane.segs.Add(p.c);
         }
-        
+
         foreach (var l in lanes)
         {
             l.segs = l.segs.OrderBy(c => c.transform.TransformPoint(c.Spline[0].Position).x).ToList();
@@ -234,13 +214,6 @@ public class MinecartController : MonoBehaviour
             foreach (var c in l.segs)
                 foreach (var k in c.Spline)
                     l.minY = Mathf.Min(l.minY, c.transform.TransformPoint(k.Position).y);
-        }
-
-        if (debugLogging)
-        {
-            string report = string.Join(" | ", lanes.Select((l, i) =>
-                $"lane {i}: z={l.z:F2} [{string.Join(", ", l.segs.Select(s => s.name))}]"));
-            Debug.Log($"[{name}] splines considered: {all.Count}, lanes found: {lanes.Count} -> {report}");
         }
     }
 
@@ -265,8 +238,6 @@ public class MinecartController : MonoBehaviour
         }
         currentLane = Mathf.Clamp(lane, 0, lanes.Count - 1);
         currentSplineIndex = 0;
-
-        if (debugLogging) Debug.Log($"[{name}] starting on lane {currentLane} (cart z={rb.position.z:F2})");
     }
 
     private void ActivateSegment(int index)
@@ -283,9 +254,6 @@ public class MinecartController : MonoBehaviour
     {
         moveInput = value.Get<Vector2>();
 
-        if (debugLogging && moveInput.y != 0f)
-            Debug.Log($"[{name}] Move input y = {moveInput.y:F2}");
-
         float y = moveInput.y;
         bool up = y > inputThreshold && prevMoveY <= inputThreshold;
         bool down = y < -inputThreshold && prevMoveY >= -inputThreshold;
@@ -301,7 +269,7 @@ public class MinecartController : MonoBehaviour
         if (value.isPressed && isGrounded && !isOut && !Stunned)
             jumpPressed = true;
     }
-    
+
     public void OnSwitchUp(InputValue value)
     {
         if (value.isPressed && !isOut && !Stunned) TrySwitchLane(+1);
@@ -377,6 +345,35 @@ public class MinecartController : MonoBehaviour
         float target = moveInput.x * maxSpeed;
         if (boostTimer > 0f) target = Mathf.Max(target, boostSpeed);
         return target;
+    }
+
+    public void SnapToStart(Vector3 worldPos) //safety for ensuring the cart of the lane whose z is nearest to that start point starts there
+    {
+        if (lanes.Count == 0) return;
+
+        int lane = 0;
+        float best = float.MaxValue;
+        for (int i = 0; i < lanes.Count; i++)
+        {
+            float d = Mathf.Abs(lanes[i].z - worldPos.z);
+            if (d < best) { best = d; lane = i; }
+        }
+
+        currentLane = lane;
+        ActivateSegment(0);
+        currentDistance = 0f;
+        currentSpeed = 0f;
+        airVelocity = Vector2.zero;
+        isGrounded = true;
+        switching = false;
+        zOffset = 0f;
+        yHop = 0f;
+
+        activeSplineContainer.Evaluate(0f, out float3 p, out float3 _tan, out float3 _up);
+        rb.position = (Vector3)p;
+        transform.position = (Vector3)p;
+
+        RememberSafeSpot();
     }
 
     public void Eliminate()
@@ -505,9 +502,9 @@ public class MinecartController : MonoBehaviour
         float targetSpeed = TargetSpeed();
 
         if (Mathf.Abs(targetSpeed) > 0.01f)
-            currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.deltaTime);
+            currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
         else
-            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, (Stunned ? stunDeceleration : deceleration) * Time.deltaTime);
+            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, (Stunned ? stunDeceleration : deceleration) * Time.fixedDeltaTime);
     }
 
     private void UpdateGroundedSplineMovement()
@@ -515,7 +512,8 @@ public class MinecartController : MonoBehaviour
         if (activeSplineContainer == null) return;
         var lane = lanes[currentLane];
 
-        currentDistance += currentSpeed * Time.deltaTime;
+
+        currentDistance += currentSpeed * Time.fixedDeltaTime;
 
         // segment -> segment inside this lane
         if (currentDistance >= activeSplineLength && currentSplineIndex + 1 < lane.segs.Count)
@@ -555,13 +553,13 @@ public class MinecartController : MonoBehaviour
         // horizontal air control, same feel as the old ground-speed logic
         float targetX = TargetSpeed();
         float rate = Mathf.Abs(targetX) > 0.01f ? acceleration : (Stunned ? stunDeceleration : deceleration);
-        airVelocity.x = Mathf.MoveTowards(airVelocity.x, targetX, rate * Time.deltaTime);
+        airVelocity.x = Mathf.MoveTowards(airVelocity.x, targetX, rate * Time.fixedDeltaTime);
 
         float g = (airVelocity.y < 0f) ? baseGravity * fallGravityMultiplier : baseGravity;
-        airVelocity.y = Mathf.Max(airVelocity.y + g * Time.deltaTime, -maxFallSpeed);
+        airVelocity.y = Mathf.Max(airVelocity.y + g * Time.fixedDeltaTime, -maxFallSpeed);
 
-        airbornePosition.x += airVelocity.x * Time.deltaTime;
-        airbornePosition.y += airVelocity.y * Time.deltaTime;
+        airbornePosition.x += airVelocity.x * Time.fixedDeltaTime;
+        airbornePosition.y += airVelocity.y * Time.fixedDeltaTime;
 
         rb.MovePosition(airbornePosition);
 
@@ -578,17 +576,17 @@ public class MinecartController : MonoBehaviour
     // frame-rate independent exponential smoothing toward a target rotation
     private void SmoothRotate(Quaternion target, float speed)
     {
-        float k = 1f - Mathf.Exp(-speed * Time.deltaTime);
+        float k = 1f - Mathf.Exp(-speed * Time.fixedDeltaTime);
         visualRotation = Quaternion.Slerp(visualRotation, target, k);
         rb.MoveRotation(visualRotation);
     }
 
-    /////////////////////////////////////////////////// landing ///////////////////////////////
-    private void CheckForRailLanding()//////////////////
+    /////////////////////////////////////////////////// landing /////////////////////////////////////////////////
     // Asks the spline MATH where the track surface is and lands when the cart crosses it
+    private void CheckForRailLanding()
     {
         var lane = lanes[currentLane];
-        float allowed = Mathf.Max(minSnapDistance, airVelocity.magnitude * Time.deltaTime * 2f);
+        float allowed = Mathf.Max(minSnapDistance, airVelocity.magnitude * Time.fixedDeltaTime * 2f);
 
         int bestSeg = -1;
         float bestSigned = 0f, bestT = 0f, bestAbs = float.MaxValue;
@@ -651,6 +649,70 @@ public class MinecartController : MonoBehaviour
         tangent2D.Normalize();
         up = new Vector3(-tangent2D.y, tangent2D.x, 0f);
         if (flipSurfaceNormal) up = -up;
+    }
+
+    public void AssignLane(int laneIndex, Vector3 worldPos)
+    {
+        if (lanes.Count == 0) return;
+
+        currentLane = Mathf.Clamp(laneIndex, 0, lanes.Count - 1);
+        var lane = lanes[currentLane];
+
+        int bestSeg = 0;
+        float bestT = 0f, bestDist = float.MaxValue;
+
+        for (int i = 0; i < lane.segs.Count; i++)
+        {
+            SampleSurface(lane.segs[i], worldPos, lane.z, out Vector3 near, out _, out _, out float t);
+
+            float d = new Vector2(worldPos.x - near.x, worldPos.y - near.y).sqrMagnitude;
+            if (d < bestDist)
+            {
+                bestDist = d;
+                bestSeg = i;
+                bestT = t;
+            }
+        }
+
+        ActivateSegment(bestSeg);
+        currentDistance = Mathf.Clamp(bestT * activeSplineLength, 0f, activeSplineLength);
+
+        switching = false;
+        zOffset = 0f;
+        yHop = 0f;
+
+        Vector3 pos = new Vector3(worldPos.x, worldPos.y, lane.z);
+        transform.position = pos;
+        rb.position = pos;
+
+        RememberSafeSpot();
+    }
+
+    public bool SampleRail(int laneIndex, Vector3 worldPos, out Vector3 point, out Vector2 tangent, out Vector2 normal, out float distance)
+    {
+        point = default;
+        tangent = Vector2.right;
+        normal = Vector2.up;
+        distance = float.MaxValue;
+
+        if (laneIndex < 0 || laneIndex >= lanes.Count) return false;
+
+        var lane = lanes[laneIndex];
+        for (int i = 0; i < lane.segs.Count; i++)
+        {
+            SampleSurface(lane.segs[i], worldPos, lane.z, out Vector3 near, out Vector3 up, out Vector2 tan, out _);
+
+            float d = new Vector2(worldPos.x - near.x, worldPos.y - near.y).magnitude;
+            if (d < distance)
+            {
+                distance = d;
+                point = near;
+                tangent = tan;
+                normal = new Vector2(up.x, up.y);
+            }
+        }
+
+        return distance < float.MaxValue;
     }
 
     private void RememberSafeSpot()

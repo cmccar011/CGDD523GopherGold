@@ -8,6 +8,8 @@ public class HatProjectile : MonoBehaviour
     private Vector2 direction;
     private float targetDistance;
     private float throwZ;
+    private int railLane;
+    private Vector2 heading;
 
     private bool returning;
     private float legTravelled;
@@ -21,6 +23,8 @@ public class HatProjectile : MonoBehaviour
         direction = dir;
         targetDistance = Mathf.Max(0.1f, distance);
         throwZ = transform.position.z;
+        railLane = who.CurrentLane;
+        heading = dir;
     }
 
     private void Update()
@@ -48,7 +52,7 @@ public class HatProjectile : MonoBehaviour
             float speed = owner.SpeedAt(legTravelled / targetDistance);
             float step = speed * dt;
 
-            pos += new Vector3(direction.x, direction.y, 0f) * step;
+            if (!TryFollowRail(ref pos, step, direction, dt)) pos += new Vector3(heading.x, heading.y, 0f) * step;
             pos.z = throwZ;
             legTravelled += step;
 
@@ -72,12 +76,34 @@ public class HatProjectile : MonoBehaviour
                 return;
             }
 
-            pos += to / dist * step;
+            bool onRail = Mathf.Abs(to.x) > owner.CatchDistance && TryFollowRail(ref pos, step, new Vector2(to.x, to.y), dt);
+            if (!onRail) pos += to / dist * step;
             legTravelled += step;
         }
 
         transform.position = pos;
         CheckHits(pos);
+    }
+
+    private bool TryFollowRail(ref Vector3 pos, float step, Vector2 wanted, float dt)
+    {
+        if (!owner.FollowRail) return false;
+        if (!thrower.SampleRail(railLane, pos, out _, out Vector2 tangent, out _, out float distance)) return false;
+        if (distance > owner.RailFollowDistance) return false;
+
+        Vector2 move = tangent * Mathf.Sign(Vector2.Dot(tangent, wanted)) * step;
+        Vector3 next = new Vector3(pos.x + move.x, pos.y + move.y, pos.z);
+
+        if (thrower.SampleRail(railLane, next, out Vector3 near, out _, out Vector2 normal, out _))
+        {
+            float offset = Vector2.Dot(new Vector2(next.x - near.x, next.y - near.y), normal);
+            offset = Mathf.Lerp(offset, owner.RailOffset, 1f - Mathf.Exp(-owner.RailSnapSpeed * dt));
+            next = new Vector3(near.x + normal.x * offset, near.y + normal.y * offset, pos.z);
+        }
+
+        heading = move.sqrMagnitude > 1e-8f ? move.normalized : heading;
+        pos = next;
+        return true;
     }
 
     private void BeginReturn(Vector3 from)

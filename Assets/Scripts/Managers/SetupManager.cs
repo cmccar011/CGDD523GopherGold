@@ -20,19 +20,27 @@ public class SetupManager : MonoBehaviour
 
         foreach (GameObject g in GGameManager.instance.playerList)
         {
-            GameObject prefab = g.GetComponent<GopherSetup>().ourGopher.gopherGame;
+            GopherSetup setup = g.GetComponent<GopherSetup>();
+            GameObject prefab = setup.ourGopher.gopherGame;
 
-            g.transform.position = startPos[i].position;
+            int slot = setup.gopherIndex >= 0 && setup.gopherIndex < startPos.Length ? setup.gopherIndex : i; //picks the start point with gopherIndex (something new I added to gopher setup)
+            Transform start = startPos[slot];
+
+            g.transform.position = start.position; //moves the current player to that point
 
             GameObject spawnedGopher = Instantiate(prefab, g.transform);
 
-            // Find the coin counter on the newly spawned gopher.
+            MinecartController cart = spawnedGopher.GetComponentInChildren<MinecartController>();
+            if (cart != null)
+                cart.SnapToStart(start.position); //to mcController I added this to snap the closest cart to the closest starting pos
+
+            //find the coin counter on the newly spawned gopher
             PlayerCoinCounter counter = spawnedGopher.GetComponentInChildren<PlayerCoinCounter>();
 
-            // Connect the spawned gopher's counter to the UI.
+            // connect the spawned gopher's counter to the UI
             if (counter != null)
             {
-                coinScoreUI.AssignPlayerCounter(i, counter);
+                coinScoreUI.AssignPlayerCounter(slot, counter);
             }
 
             i++;
@@ -42,7 +50,6 @@ public class SetupManager : MonoBehaviour
     void OnPlayerJoined(PlayerInput pi)
     {
         print("Player Joined: " + pi.gameObject.name);
-        //playerList.Add(pi.gameObject);
         pi.SwitchCurrentActionMap(pi.gameObject.name);
     }
 }

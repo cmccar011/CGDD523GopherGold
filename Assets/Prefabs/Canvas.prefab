@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 310122630727643247}
   - component: {fileID: 1884293548945946855}
   m_Layer: 5
-  m_Name: Gopher2CC
+  m_Name: JaneCC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 136.2, y: 0}
+  m_AnchoredPosition: {x: -1569, y: -47}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &310122630727643247
@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 4907875898884089138}
   - component: {fileID: 8491043436227274310}
   m_Layer: 5
-  m_Name: Gopher4CC
+  m_Name: PopeCC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171,7 +171,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 136.2, y: 0}
+  m_AnchoredPosition: {x: 65, y: 43}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &4907875898884089138
@@ -286,7 +286,7 @@ GameObject:
   - component: {fileID: 1245842437884070082}
   - component: {fileID: 7164982337383707407}
   m_Layer: 5
-  m_Name: Gopher3CC
+  m_Name: TimmyCC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -308,7 +308,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 59.3, y: 0}
+  m_AnchoredPosition: {x: 1778, y: 988}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &1245842437884070082
@@ -423,7 +423,7 @@ GameObject:
   - component: {fileID: 3043441749258810121}
   - component: {fileID: 4911997535283826815}
   m_Layer: 5
-  m_Name: 'Gopher4 Image '
+  m_Name: Pope Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -438,14 +438,14 @@ RectTransform:
   m_GameObject: {fileID: 2325918987376191468}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3484092502467644017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -71.8, y: 0}
+  m_AnchoredPosition: {x: -120, y: -40}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &3043441749258810121
@@ -520,7 +520,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 59.3, y: 0}
+  m_AnchoredPosition: {x: 152, y: -979}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8256642949508218216
@@ -650,14 +650,14 @@ RectTransform:
   m_GameObject: {fileID: 3167695647040622929}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3484092502467644017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -16, y: -902}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &9180752478766805465
@@ -844,7 +844,7 @@ GameObject:
   - component: {fileID: 7274020093321853419}
   - component: {fileID: 500174389006106656}
   m_Layer: 5
-  m_Name: 'Gopher3 Image '
+  m_Name: Timmy Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -859,14 +859,14 @@ RectTransform:
   m_GameObject: {fileID: 4569753349223616063}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3484092502467644017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 1603, y: 902}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &7274020093321853419
@@ -919,7 +919,7 @@ GameObject:
   - component: {fileID: 3126638823992140277}
   - component: {fileID: 6551582603405920303}
   m_Layer: 5
-  m_Name: Gopher2 Image
+  m_Name: Jane Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -934,14 +934,14 @@ RectTransform:
   m_GameObject: {fileID: 6431856601287966013}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3484092502467644017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -71.8, y: 0}
+  m_AnchoredPosition: {x: -1738, y: 23}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &3126638823992140277
@@ -1107,10 +1107,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinScoreUI
   playerTotal: 0
-  TobyCC: {fileID: 0}
-  player2: {fileID: 0}
-  player3: {fileID: 0}
-  player4: {fileID: 0}
+  player1: {fileID: 2376091782897185139, guid: 1d0c134dff2fbbe4c8e4a9539c82ce6d, type: 3}
+  player2: {fileID: -7421189402211345711, guid: 0fb955199e81c7a41a8f3f3d6b82b764, type: 3}
+  player3: {fileID: 327413080901869075, guid: 3194169aff4e87b48b954792b84fc588, type: 3}
+  player4: {fileID: 1691793817517650155, guid: 329bcf912ca1b614eb62ccae7efe721f, type: 3}
   player1Text: {fileID: 7565108189195578325}
   player2Text: {fileID: 1884293548945946855}
   player3Text: {fileID: 7164982337383707407}

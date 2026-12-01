@@ -30,6 +30,12 @@ public class HatBoomerang : MonoBehaviour
     [SerializeField] private float catchDistance = 1.2f;
     [SerializeField] private float maxFlightTime = 8f;
 
+    [Header("Rail Following")]
+    [SerializeField] private bool followRail = true;
+    [SerializeField] private float railOffset = 0.6f;
+    [SerializeField] private float railFollowDistance = 3f;
+    [SerializeField] private float railSnapSpeed = 12f;
+
     [Header("Hit")]
     [SerializeField] private float hitRadius = 1f;
     [Tooltip("How far apart in Z the hat and a cart can be and still hit. Keep it smaller than the gap between lanes.")]
@@ -62,6 +68,10 @@ public class HatBoomerang : MonoBehaviour
     public float LaneTolerance => laneTolerance;
     public bool CanHitOnReturn => canHitOnReturn;
     public bool ReturnMirrorsDistance => returnMirrorsDistance;
+    public bool FollowRail => followRail;
+    public float RailOffset => railOffset;
+    public float RailFollowDistance => railFollowDistance;
+    public float RailSnapSpeed => railSnapSpeed;
     public float StunDuration => stunDuration;
     public float StunAnimDuration => stunAnimDuration;
     public float LiftHeight => liftHeight;
@@ -80,6 +90,9 @@ public class HatBoomerang : MonoBehaviour
 
     private bool CanAct => cart.enabled && !cart.IsOut && !cart.Status.IsStunned;
 
+    // Called by PlayerInput (Send/Broadcast Messages) for the "Boomerang" action.
+    // A press starts the charge. The release is read straight from the action in Update,
+    // because the release message doesn't reliably arrive.
     public void OnBoomerang(InputValue value)
     {
         if (debugLogging)

@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 
 public class PlayerCoinCounter : MonoBehaviour
@@ -24,4 +25,5 @@ public class PlayerCoinCounter : MonoBehaviour
             coinAudioSource.PlayOneShot(coinCollectClip);
         }
     }
+
 }

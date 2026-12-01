@@ -150,7 +150,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e8cea3253fb789e4ab963d4aebf0911d, type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: Jane
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -274,7 +274,7 @@ MonoBehaviour:
   startLane: -1
   assignLaneByPlayerIndex: 0
   currentDistance: 0
-  maxSpeed: 40
+  maxSpeed: 50
   acceleration: 25
   deceleration: 15
   jumpImpulse: 12
@@ -300,7 +300,6 @@ MonoBehaviour:
   visualRoot: {fileID: 0}
   respawnMaxRailGap: 4
   debugLogging: 1
-  isStarted: 0
   rollingAudioSource: {fileID: -2333391832594845900}
 --- !u!114 &-7421189402211345711
 MonoBehaviour:
@@ -335,11 +334,11 @@ MonoBehaviour:
   originOffset: {x: 1, y: 0.6}
   helmetToHide: {fileID: 0}
   spinSpeed: 720
-  minDistance: 4
+  minDistance: 6
   maxDistance: 200
   maxChargeTime: 2
-  minSpeed: 100
-  maxSpeed: 160
+  minSpeed: 200
+  maxSpeed: 260
   speedCurve:
     serializedVersion: 2
     m_Curve:
@@ -367,6 +366,10 @@ MonoBehaviour:
   returnMirrorsDistance: 0
   catchDistance: 1.2
   maxFlightTime: 8
+  followRail: 1
+  railOffset: 0.6
+  railFollowDistance: 3
+  railSnapSpeed: 12
   hitRadius: 1
   laneTolerance: 0.75
   canHitOnReturn: 1

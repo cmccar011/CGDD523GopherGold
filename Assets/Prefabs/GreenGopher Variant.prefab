@@ -4942,7 +4942,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7308574725507538340, guid: bd91fbcacf35bf3419c7b0f9654600ff, type: 3}
       propertyPath: m_TagString
-      value: Toby
+      value: Timmy
       objectReference: {fileID: 0}
     - target: {fileID: 7937195568730081054, guid: bd91fbcacf35bf3419c7b0f9654600ff, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5104,7 +5104,7 @@ MonoBehaviour:
   startLane: -1
   assignLaneByPlayerIndex: 0
   currentDistance: 0
-  maxSpeed: 40
+  maxSpeed: 50
   acceleration: 25
   deceleration: 15
   jumpImpulse: 12
@@ -5130,7 +5130,6 @@ MonoBehaviour:
   visualRoot: {fileID: 0}
   respawnMaxRailGap: 4
   debugLogging: 1
-  isStarted: 0
   rollingAudioSource: {fileID: 2657167701548694843}
 --- !u!114 &327413080901869075
 MonoBehaviour:
@@ -5377,11 +5376,11 @@ MonoBehaviour:
   originOffset: {x: 1, y: 0.6}
   helmetToHide: {fileID: 0}
   spinSpeed: 720
-  minDistance: 4
+  minDistance: 6
   maxDistance: 200
   maxChargeTime: 2
-  minSpeed: 100
-  maxSpeed: 160
+  minSpeed: 200
+  maxSpeed: 260
   speedCurve:
     serializedVersion: 2
     m_Curve:
@@ -5409,6 +5408,10 @@ MonoBehaviour:
   returnMirrorsDistance: 0
   catchDistance: 1.2
   maxFlightTime: 8
+  followRail: 1
+  railOffset: 0.6
+  railFollowDistance: 3
+  railSnapSpeed: 12
   hitRadius: 1
   laneTolerance: 0.75
   canHitOnReturn: 1

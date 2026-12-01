@@ -20,5 +20,6 @@ MonoBehaviour:
   coins: 0
   inGame: 0
   finished: 0
-  didYaWin: 0
+  didYaWin: 1
+  uiColor: {r: 0, g: 0, b: 0, a: 0}
   gopherGame: {fileID: 2116699889945014425, guid: 0fb955199e81c7a41a8f3f3d6b82b764, type: 3}

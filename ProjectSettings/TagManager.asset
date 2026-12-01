@@ -8,13 +8,13 @@ TagManager:
   - Gopher2
   - Gopher3
   - Gopher4
-  - Rail
   - Goal
   - Toby
   - Jane
   - Timmy
   - Pope
   - Obstacle
+  - rail
   layers:
   - Default
   - TransparentFX

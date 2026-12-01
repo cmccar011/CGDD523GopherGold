@@ -10,13 +10,12 @@ public class GopherSetup : MonoBehaviour
     [SerializeField]  public Gopher[] gData = new Gopher[4];
 
     public Gopher ourGopher;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public int gopherIndex = -1;
     void Start()
     {
         DontDestroyOnLoad(this);
     }
 
-    // Update is called once per frame
     void Update()
     {
         
@@ -25,12 +24,7 @@ public class GopherSetup : MonoBehaviour
     public void SelectGopherData(int i)
     {
         ourGopher = gData[i];
-        /*
-        if (GGameManager.instance != null && ourGopher != null)
-        {
-            GGameManager.instance.activeRacers.Add(ourGopher);
-        }
-        */
+        gopherIndex = i;
 
     }
 
