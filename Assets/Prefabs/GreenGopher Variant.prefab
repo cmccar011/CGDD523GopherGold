@@ -5356,7 +5356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HatBoomerang
   hatPrefab: {fileID: 2934927870779164746, guid: 4b0de9a4a38f4874b845e8e3afa817c6, type: 3}
-  hatSprite: {fileID: 21300000, guid: 3be645469020e414da041b81435779ab, type: 3}
+  hatSprite: {fileID: 21300000, guid: dd1cf97703f34ad40b8d1229f0f3e12d, type: 3}
   throwOrigin: {fileID: 7660419802241784173}
   originOffset: {x: 1, y: 0.6}
   helmetToHide: {fileID: 0}
