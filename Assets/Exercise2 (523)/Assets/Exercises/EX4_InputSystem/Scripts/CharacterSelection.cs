@@ -145,14 +145,14 @@ public class CharacterSelection : MonoBehaviour
 
         gameObject.GetComponent<PlayerInputManager>().enabled = false;
         this.enabled = false;
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(2);
 
     }
 
     public void OnStartGame()
     {
         print("blek");
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(2);
     }
    // public void OnSpaceDown
 

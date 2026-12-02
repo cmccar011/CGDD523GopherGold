@@ -9,20 +9,23 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/InstructionPage.unity
+    guid: 49a9b40c099121447bf4a33bff2af9ff
+  - enabled: 1
     path: Assets/Scenes/StartScreenGoph.unity
     guid: 26b4fb538b97f0048944ad2182e83650
   - enabled: 1
     path: Assets/Scenes/David's Scene.unity
     guid: bc27e4837e29a624ca05fb883fc9015f
+  - enabled: 1
+    path: Assets/Scenes/EndScreen.unity
+    guid: 5b5091abc68aa2b40ad49fbc55ab5a3b
   - enabled: 0
     path: Assets/Scenes/MainGame 1.unity
     guid: a3b14eeca3ea0d34baa5f1050c55ca0e
   - enabled: 0
     path: Assets/Scenes/MainGame.unity
     guid: 42303eada48ff9c4dbc69c9df2854506
-  - enabled: 1
-    path: Assets/Scenes/EndScreen.unity
-    guid: 5b5091abc68aa2b40ad49fbc55ab5a3b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7c5645377d3aa6e4b8edfafc2e11b52d, type: 2}
