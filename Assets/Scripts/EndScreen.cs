@@ -1,20 +1,127 @@
+using System;
+using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class EndScreen : MonoBehaviour
+
 {
-    public TMP_Text raceResultsText;
+    public static EndScreen instance;
+
+    [Serialize] public TMP_Text raceResultsText;
+    public TMP_Text winner;
+    public TMP_Text secondp;
+    public TMP_Text thirdp;
+    public TMP_Text fourthp;
+
+    public Sprite timmyGreenwin;
+    public Sprite janeRedwin;
+    public Sprite yellowPopewin;
+    public Sprite blueTobywin;
+
+    public Image winImage; 
+
+    public bool win = false;
+
+
+    public bool second = false;
+    public bool third = false;
+
+    public bool fourth = false;
+
+    private SetupManager set;
+
+    private int i = 0;
+
 
     void Start()
     {
-        // Start with an empty results display
-       // raceResultsText.text = "";
-
-        // Go through every race result
-        /*foreach (string result in CartGoal.raceResults)
+        if (instance != null && instance != this)
         {
-            // Add the result to the screen
-            raceResultsText.text += result + "\n";
-        }*/
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        /*
+        instance = this;
+        DontDestroyOnLoad(this.gameObject);
+        */
+
+    }
+
+    //set.playerList.
+    private void OnTriggerEnter(Collider other)
+    {
+        print("ha");
+        if (win == false)
+        {
+            if (other.CompareTag("Timmy"))
+            {
+                winner.SetText("Timmy");
+                win = true;
+                winImage.sprite = timmyGreenwin; 
+
+                i++;
+            }
+            else if (other.CompareTag("Jane"))
+            {
+                winner.SetText("Jane");
+                win = true;
+                winImage.sprite = janeRedwin;
+                i++;
+            }
+            else if (other.CompareTag("Toby"))
+            {
+                winner.SetText("Toby");
+                win = true;
+                winImage.sprite = blueTobywin;
+                i++;
+
+            }
+            else if (other.CompareTag("Pope"))
+            {
+                winner.SetText("Pope");
+                win = true;
+                winImage.sprite = yellowPopewin;
+                i++;
+            }
+        }
+
+        while (set.playerList.Count() < i)
+        {
+            if (other.CompareTag("Timmy"))
+            {
+                winner.SetText("Timmy");
+                i++;
+            }
+        }
+        if (set.playerList.Count() == i)
+        {
+           // backgroundImage = OnBecameVisible; 
+        }
+    }
+
+
+
+
+    // Start with an empty results display
+    // raceResultsText.text = "";
+
+    // Go through every race result
+    /*foreach (string result in CartGoal.raceResults)
+    {
+        // Add the result to the screen
+        raceResultsText.text += result + "\n";
+    }*/
+    void Update()
+    {
+        instance = this;
+        DontDestroyOnLoad(this.gameObject);
     }
 }
