@@ -40,6 +40,7 @@ public class EndScreen : MonoBehaviour
 
     void Start()
     {
+        /*
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -59,40 +60,123 @@ public class EndScreen : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         print("ha");
-        if (win == false)
+        while (set.playerList.Count() < i)
         {
-            if (other.CompareTag("Timmy"))
+            if (win == false)
             {
-                winner.SetText("Timmy");
-                win = true;
-                winImage.sprite = timmyGreenwin; 
+                if (other.CompareTag("Timmy"))
+                {
+                    winner.SetText("Timmy");
+                    win = true;
+                    winImage.sprite = timmyGreenwin;
 
-                i++;
-            }
-            else if (other.CompareTag("Jane"))
-            {
-                winner.SetText("Jane");
-                win = true;
-                winImage.sprite = janeRedwin;
-                i++;
-            }
-            else if (other.CompareTag("Toby"))
-            {
-                winner.SetText("Toby");
-                win = true;
-                winImage.sprite = blueTobywin;
-                i++;
+                    i++;
+                }
+                else if (other.CompareTag("Jane"))
+                {
+                    winner.SetText("Jane");
+                    win = true;
+                    winImage.sprite = janeRedwin;
+                    i++;
+                }
+                else if (other.CompareTag("Toby"))
+                {
+                    winner.SetText("Toby");
+                    win = true;
+                    winImage.sprite = blueTobywin;
+                    i++;
 
+                }
+                else if (other.CompareTag("Pope"))
+                {
+                    winner.SetText("Pope");
+                    win = true;
+                    winImage.sprite = yellowPopewin;
+                    i++;
+                }
+                win = true; 
             }
-            else if (other.CompareTag("Pope"))
-            {
-                winner.SetText("Pope");
-                win = true;
-                winImage.sprite = yellowPopewin;
-                i++;
-            }
-        }
 
+
+            if (i == 1)
+            {
+                if (other.CompareTag("Timmy"))
+                {
+                    secondp.SetText("Timmy");
+                    i++;
+                }
+                else if (other.CompareTag("Jane"))
+                {
+                    secondp.SetText("Jane");
+                    i++;
+                }
+                else if (other.CompareTag("Toby"))
+                {
+                    secondp.SetText("Toby");
+                    i++;
+
+                }
+                else if (other.CompareTag("Pope"))
+                {
+                    secondp.SetText("Pope");
+                    i++;
+                }
+            }
+                //3rd place
+                if (i == 2)
+                {
+                    if (other.CompareTag("Timmy"))
+                    {
+                        thirdp.SetText("Timmy");
+                        i++;
+                    }
+                    else if (other.CompareTag("Jane"))
+                    {
+                        thirdp.SetText("Jane");
+                        i++;
+                    }
+                    else if (other.CompareTag("Toby"))
+                    {
+                        thirdp.SetText("Toby");
+                        i++;
+
+                    }
+                    else if (other.CompareTag("Pope"))
+                    {
+                        thirdp.SetText("Pope");
+                        i++;
+                    }
+                }
+
+                    //4th place
+                    if (i == 3)
+                    {
+                        if (other.CompareTag("Timmy"))
+                        {
+                            fourthp.SetText("Timmy");
+                            i++;
+                        }
+                        else if (other.CompareTag("Jane"))
+                        {
+                            fourthp.SetText("Jane");
+                            i++;
+                        }
+                        else if (other.CompareTag("Toby"))
+                        {
+                            fourthp.SetText("Toby");
+                            i++;
+
+                        }
+                        else if (other.CompareTag("Pope"))
+                        {
+                            fourthp.SetText("Pope");
+                            i++;
+                        }
+                    }
+                    print("done");
+                }
+
+            /*
         while (set.playerList.Count() < i)
         {
             if (other.CompareTag("Timmy"))
@@ -101,6 +185,7 @@ public class EndScreen : MonoBehaviour
                 i++;
             }
         }
+            */
         if (set.playerList.Count() == i)
         {
            // backgroundImage = OnBecameVisible; 
