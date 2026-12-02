@@ -141,7 +141,7 @@ public class CharacterSelection : MonoBehaviour
 
         isStarted = true;
 
-        print(CharacterSelection.instance.activeRacers);
+        print(instance.activeRacers);
 
         gameObject.GetComponent<PlayerInputManager>().enabled = false;
         this.enabled = false;
@@ -178,7 +178,7 @@ public class CharacterSelection : MonoBehaviour
     {
         if (targetButton != null)
         {
-            UnityEngine.UI.Image img = targetButton.GetComponent<UnityEngine.UI.Image>();
+            Image img = targetButton.GetComponent<UnityEngine.UI.Image>();
 
             if (img != null)
             {

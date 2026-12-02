@@ -54,6 +54,19 @@ public class CoinScoreUI : MonoBehaviour
         Debug.Log("[CoinScoreUI] " + (gopher != null ? gopher.name : "null") + " -> slot " + index + " (" + counter.name + ")");
         AssignPlayerCounter(index, counter);
     }
+
+    public int GetSlotForGopher(Gopher gopher, int fallbackIndex)
+    {
+        int index = FindSlot(gopher);
+
+        if (index < 0 && fallbackIndex >= 0 && fallbackIndex < slotForSelectIndex.Length) ;
+            index = slotForSelectIndex[fallbackIndex];
+
+        if (index < 0)
+            index = fallbackIndex;
+
+        return index;
+    }
     private int FindSlot(Gopher gopher)
     {
         if (gopher == null || slotGophers == null) return -1;

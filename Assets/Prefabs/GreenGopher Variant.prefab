@@ -5002,9 +5002,6 @@ PrefabInstance:
       addedObject: {fileID: 1096263502380259190}
     - targetCorrespondingSourceObject: {fileID: 7308574725507538340, guid: bd91fbcacf35bf3419c7b0f9654600ff, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7029355025402875740}
-    - targetCorrespondingSourceObject: {fileID: 7308574725507538340, guid: bd91fbcacf35bf3419c7b0f9654600ff, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2981613540833214440}
     - targetCorrespondingSourceObject: {fileID: 7308574725507538340, guid: bd91fbcacf35bf3419c7b0f9654600ff, type: 3}
       insertIndex: -1
@@ -5075,18 +5072,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.1333592, y: 4.4788804, z: 2.8326197}
   m_Center: {x: -0.00001001358, y: 2.2394402, z: 3.3881344e-20}
---- !u!114 &7029355025402875740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6990879190682502103}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ada98ece26798d64f86e9c1020fc5574, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ex2.RaceGoal
 --- !u!114 &2981613540833214440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5408,7 +5393,6 @@ MonoBehaviour:
   returnMirrorsDistance: 0
   catchDistance: 1.2
   maxFlightTime: 8
-  followRail: 1
   railOffset: 0.6
   railFollowDistance: 3
   railSnapSpeed: 12
@@ -5421,7 +5405,6 @@ MonoBehaviour:
   liftDuration: 1
   shakeAmplitude: 0.3
   shakeDuration: 0.25
-  debugLogging: 1
 --- !u!4 &7660419802241784173 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7937195568730081054, guid: bd91fbcacf35bf3419c7b0f9654600ff, type: 3}
