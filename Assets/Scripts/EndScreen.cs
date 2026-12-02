@@ -32,6 +32,10 @@ public class EndScreen : MonoBehaviour
     private RaceCameraTargets cameraTargets;
     private bool resultsShown;
 
+    [Header("ScoreInfo")]
+
+    private CoinScoreUI coinReference;
+
     private void Awake()
     {
         instance = this;

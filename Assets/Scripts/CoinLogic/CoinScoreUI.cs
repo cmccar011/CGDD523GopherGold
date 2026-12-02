@@ -68,18 +68,23 @@ public class CoinScoreUI : MonoBehaviour
         return index;
     }
     private int FindSlot(Gopher gopher)
-    {
-        if (gopher == null || slotGophers == null) return -1;
-
+    {   
         int index = System.Array.IndexOf(slotGophers, gopher);
-        if (index >= 0) return index;
-
-        string clean = gopher.name.Replace("(Clone)", "").Trim();
-        for (int i = 0; i < slotGophers.Length; i++)
+        
+        if (gopher == null || slotGophers == null)
         {
-            if (slotGophers[i] != null && slotGophers[i].name == clean) return i;
+            Debug.Log("gopher is null)");
+            return -1;
         }
-        return -1;
+        if (index >= 0)
+        {
+            return index;
+        }
+        else
+        {
+            Debug.Log("gopher is null");
+            return -1;
+        }
     }
 
 
