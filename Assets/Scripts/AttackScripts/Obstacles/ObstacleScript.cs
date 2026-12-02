@@ -14,47 +14,23 @@ public class ObstacleScript : MonoBehaviour
     [Header("Feedback")]
     [SerializeField] private float shakeAmplitude = 0.3f;
     [SerializeField] private float shakeDuration = 0.25f;
-
-    [Header("Debug")]
-    [SerializeField] private bool debugLogging = false;
+    [SerializeField] private GameObject breakEffect;
 
     private void Update()
     {
-        Vector3 pos = transform.position;
-        float radiusSqr = hitRadius * hitRadius;
-
         foreach (MinecartController cart in MinecartController.All)
         {
-            if (cart.IsOut) continue;
+            if (cart.IsOut || cart.Status.IsProtected) continue;
             if (jumpingClearsIt && !cart.IsGrounded) continue;
+            if (Mathf.Abs(cart.LaneZ - transform.position.z) > laneTolerance) continue;
+            if (Vector2.Distance(cart.transform.position, transform.position) > hitRadius) continue;
 
-            CartStatus status = cart.Status;
-            if (status == null || status.IsProtected) continue;
-            if (Mathf.Abs(cart.LaneZ - pos.z) > laneTolerance) continue;
+            cart.Status.Stun(stunDuration, stunAnimDuration, liftHeight, liftDuration);
+            ScreenShake.Shake(shakeAmplitude, shakeDuration);
 
-            Vector3 p = cart.transform.position;
-            float dx = p.x - pos.x, dy = p.y - pos.y;
-            if (dx * dx + dy * dy > radiusSqr) continue;
-
-            if (status.Stun(stunDuration, stunAnimDuration, liftHeight, liftDuration))
-            {
-                if (debugLogging) Debug.Log($"[{name}] hit {cart.name}");
-                ScreenShake.Shake(shakeAmplitude, shakeDuration);
-                Break();
-                return;
-            }
+            if (breakEffect != null) Destroy(Instantiate(breakEffect, transform.position, transform.rotation), 2f);
+            Destroy(gameObject);
+            return;
         }
-    }
-
-    private void Break()
-    {
-
-        Destroy(gameObject);
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, hitRadius);
     }
 }

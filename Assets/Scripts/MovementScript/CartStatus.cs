@@ -4,14 +4,14 @@ using UnityEngine;
 [RequireComponent(typeof(MinecartController))]
 public class CartStatus : MonoBehaviour
 {
-    [Header("Stun Anim")] //swaps btwn two sprites for simulated animation
+    [Header("Stun Look")]
     [SerializeField] private SpriteRenderer stunRenderer;
     [SerializeField] private Sprite stunSpriteA;
     [SerializeField] private Sprite stunSpriteB;
     [SerializeField] private float stunSpriteInterval = 0.12f;
 
     [Header("Invulnerability")]
-    [SerializeField] private float blinkHz = 8f; //visual for invuln
+    [SerializeField] private float blinkHz = 8f;
     [SerializeField] private float graceAfterStun = 0.5f;
 
     public bool IsStunned { get; private set; }
@@ -20,16 +20,12 @@ public class CartStatus : MonoBehaviour
     public float Lift { get; private set; }
 
     private MinecartController cart;
-
     private float stunTimer;
-    private float animTimer;
-    private float animClock;
-    private Sprite savedSprite;
-    private bool savedEnabled;
-    private bool animating;
-
+    private float spriteTimer;
+    private float spriteClock;
+    private Sprite normalSprite;
+    private bool normalEnabled;
     private float liftTimer, liftDuration, liftHeight;
-
     private float invulnTimer;
     private float blinkClock;
     private readonly List<Renderer> blinkRenderers = new List<Renderer>();
@@ -41,37 +37,39 @@ public class CartStatus : MonoBehaviour
 
     private void Update()
     {
-        float dt = Time.deltaTime; //gonna be using this a lot
+        float dt = Time.deltaTime;
 
         if (stunTimer > 0f)
         {
             stunTimer -= dt;
-            if (stunTimer <= 0f) EndStun();
+            if (stunTimer <= 0f)
+            {
+                IsStunned = false;
+                SetInvulnerable(graceAfterStun);
+            }
         }
 
-        if (animating)
+        if (spriteTimer > 0f)
         {
-            animTimer -= dt;
-            animClock += dt;
+            spriteTimer -= dt;
+            spriteClock += dt;
 
-            if (animTimer <= 0f) EndStunSprites();
-            else stunRenderer.sprite = ((int)(animClock / Mathf.Max(0.01f, stunSpriteInterval)) % 2 == 0) ? stunSpriteA : stunSpriteB;
+            if (spriteTimer <= 0f) EndSprites();
+            else stunRenderer.sprite = (int)(spriteClock / stunSpriteInterval) % 2 == 0 ? stunSpriteA : stunSpriteB;
         }
 
         if (liftTimer > 0f)
         {
             liftTimer -= dt;
             float k = Mathf.Clamp01(1f - liftTimer / liftDuration);
-            Lift = liftHeight * 4f * k * (1f - k);
-            if (liftTimer <= 0f) Lift = 0f;
+            Lift = liftTimer > 0f ? liftHeight * 4f * k * (1f - k) : 0f;
         }
 
         if (invulnTimer > 0f)
         {
             invulnTimer -= dt;
             blinkClock += dt * blinkHz;
-            bool visible = blinkClock % 1f < 0.5f;
-            foreach (Renderer r in blinkRenderers) if (r != null) r.enabled = visible;
+            foreach (Renderer r in blinkRenderers) r.enabled = blinkClock % 1f < 0.5f;
             if (invulnTimer <= 0f) StopBlink();
         }
     }
@@ -90,7 +88,15 @@ public class CartStatus : MonoBehaviour
             liftTimer = liftTime;
         }
 
-        BeginStunSprites(Mathf.Min(animDuration, duration));
+        if (stunRenderer != null && stunSpriteA != null && stunSpriteB != null && spriteTimer <= 0f)
+        {
+            normalSprite = stunRenderer.sprite;
+            normalEnabled = stunRenderer.enabled;
+            stunRenderer.enabled = true;
+            spriteTimer = Mathf.Min(animDuration, duration);
+            spriteClock = 0f;
+        }
+
         return true;
     }
 
@@ -102,58 +108,33 @@ public class CartStatus : MonoBehaviour
 
         if (blinkRenderers.Count == 0)
         {
-            Transform root = cart.VisualRoot;
-            foreach (Renderer r in root.GetComponentsInChildren<Renderer>())
+            foreach (Renderer r in cart.VisualRoot.GetComponentsInChildren<Renderer>())
                 if (r.enabled) blinkRenderers.Add(r);
             blinkClock = 0f;
         }
     }
 
-    public void CancelAll() //ends all of the haptics
+    public void CancelAll()
     {
         IsStunned = false;
         stunTimer = 0f;
         liftTimer = 0f;
         Lift = 0f;
         invulnTimer = 0f;
-        if (animating) EndStunSprites();
+        if (spriteTimer > 0f) EndSprites();
         StopBlink();
     }
 
-    private void EndStun()
+    private void EndSprites()
     {
-        IsStunned = false;
-        SetInvulnerable(graceAfterStun);
-    }
-
-    private void BeginStunSprites(float duration)
-    {
-        if (stunRenderer == null || stunSpriteA == null || stunSpriteB == null || duration <= 0f) return;
-
-        if (!animating)
-        {
-            savedSprite = stunRenderer.sprite;
-            savedEnabled = stunRenderer.enabled;
-            if (!savedEnabled) stunRenderer.enabled = true;
-            animating = true;
-        }
-
-        animTimer = duration;
-        animClock = 0f;
-    }
-
-    private void EndStunSprites()
-    {
-        animating = false;
-        if (stunRenderer == null) return;
-
-        stunRenderer.sprite = savedSprite;
-        if (!savedEnabled) stunRenderer.enabled = false;
+        spriteTimer = 0f;
+        stunRenderer.sprite = normalSprite;
+        stunRenderer.enabled = normalEnabled;
     }
 
     private void StopBlink()
     {
-        foreach (Renderer r in blinkRenderers) if (r != null) r.enabled = true;
+        foreach (Renderer r in blinkRenderers) r.enabled = true;
         blinkRenderers.Clear();
     }
 }

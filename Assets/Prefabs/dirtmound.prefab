@@ -91,7 +91,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39abc62f35aea4248aed2430d2f6a6a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleScript
-  hitRadius: 0.8
+  hitRadius: 2.95
   laneTolerance: 0.75
   jumpingClearsIt: 1
   stunDuration: 1.5
@@ -100,4 +100,6 @@ MonoBehaviour:
   liftDuration: 1
   shakeAmplitude: 0.3
   shakeDuration: 0.25
-  debugLogging: 0
+  breakEffect: {fileID: 0}
+  breakEffectLifetime: 2
+  debugLogging: 1
