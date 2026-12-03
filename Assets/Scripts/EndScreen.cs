@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,19 +23,17 @@ public class EndScreen : MonoBehaviour
 
     public Image winImage;
     public GameObject resultsPanel;
+    public GameObject coinCanvas;
     public float showDelay = 1f;
     public string startScene = "StartScreenGoph";
 
-    public bool win = false;
+    public int goldPerCoin = 10000;
+    public int[] placementBonus = { 50000, 40000, 25000, 15000 };
 
-    private readonly string[] racerNames = { "Timmy", "Jane", "Toby", "Pope" };//readonly so it isn't tweakable
-    private readonly List<string> finishOrder = new List<string>(); //^
+    private readonly string[] racerNames = { "Timmy", "Jane", "Toby", "Pope" };
+    private List<(string name, int gold)> results = new List<(string name, int gold)>();
     private RaceCameraTargets cameraTargets;
     private bool resultsShown;
-
-    [Header("ScoreInfo")]
-
-    private CoinScoreUI coinReference;
 
     private void Awake()
     {
@@ -43,32 +42,27 @@ public class EndScreen : MonoBehaviour
 
     private void Start()
     {
-        cameraTargets = FindAnyObjectByType<RaceCameraTargets>(); //clean way to find the gophs
-        resultsPanel.SetActive(false); //makes sure it's off to begin with
+        cameraTargets = FindAnyObjectByType<RaceCameraTargets>();
+        resultsPanel.SetActive(false);
     }
 
     private void Update()
     {
-        if (resultsShown && Input.GetKeyDown(KeyCode.Space)) PlayAgain(); //i was too lazy to do another inputaction
+        if (resultsShown && Input.GetKeyDown(KeyCode.Space)) PlayAgain(); //too lazy for input hookup
     }
 
     private void OnTriggerEnter(Collider other)
     {
         MinecartController cart = other.GetComponentInParent<MinecartController>();
         string racer = RacerName(other.transform);
-        if (cart == null || racer == null || finishOrder.Contains(racer)) return;
+        if (cart == null || racer == null || results.Exists(r => r.name == racer)) return;
 
-        finishOrder.Add(racer);
+        int bonus = placementBonus[Mathf.Min(results.Count, placementBonus.Length - 1)]; //applies the bonus to the racer, then reduces the value by 1 getting rid of the first bonus in lsit
+        int coins = other.GetComponentInParent<PlayerCoinCounter>().coinCount; //gets coincounter from players and adds it to coinCount for each player
+        results.Add((racer, coins * goldPerCoin + bonus));//adds the coin counter bonus (coin * 10k)
 
-        if (!win)
-        {
-            win = true;
-            winner.SetText(racer);
-            winImage.sprite = WinSprite(racer);
-        }
-
-        if (cameraTargets != null) cameraTargets.SetTracked(cart, false);
-        cart.Eliminate();
+        if (cameraTargets != null) cameraTargets.SetTracked(cart, false);//gets next target for cam after racer went through
+        cart.Eliminate(); //removes cart/player
         cart.enabled = false;
 
         if (MinecartController.All.Count == 0) StartCoroutine(ShowResults());
@@ -78,12 +72,18 @@ public class EndScreen : MonoBehaviour
     {
         yield return new WaitForSeconds(showDelay);
 
-        TMP_Text[] places = { null, secondp, thirdp, fourthp };
-        for (int i = 1; i < places.Length; i++)
+        results = results.OrderByDescending(r => r.gold).ToList(); //orderbydescending goes high to low and makes a list holy ezpz
+
+        Sprite[] winSprites = { timmyGreenwin, janeRedwin, blueTobywin, yellowPopewin };
+        winImage.sprite = winSprites[System.Array.IndexOf(racerNames, results[0].name)];
+
+        TMP_Text[] texts = { winner, secondp, thirdp, fourthp };
+        for (int i = 0; i < texts.Length; i++)
         {
-            places[i].SetText(i < finishOrder.Count ? (i + 1) + ". " + finishOrder[i] : "");
+            texts[i].SetText(i < results.Count ? (i > 0 ? (i + 1) + ". " : "") + results[i].name + " - " + results[i].gold.ToString("N0") + " gold" : "");
         }
 
+        coinCanvas.SetActive(false);
         resultsPanel.SetActive(true);
         resultsShown = true;
     }
@@ -96,7 +96,7 @@ public class EndScreen : MonoBehaviour
         DontDestroyOnLoad(temp);
         foreach (GameObject root in temp.scene.GetRootGameObjects())
         {
-            if (root.name != "[DOTween]") Destroy(root);
+            if (root.name != "[DOTween]" && root.GetComponent<MainMusicManager>() == null) Destroy(root);
         }
 
         SceneManager.LoadScene(startScene);
@@ -112,16 +112,5 @@ public class EndScreen : MonoBehaviour
             }
         }
         return null;
-    }
-
-    private Sprite WinSprite(string racer)
-    {
-        switch (racer)
-        {
-            case "Timmy": return timmyGreenwin;
-            case "Jane": return janeRedwin;
-            case "Toby": return blueTobywin;
-            default: return yellowPopewin;
-        }
     }
 }
