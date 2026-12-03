@@ -5355,7 +5355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3ba602a8d58970499e54487b79521de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HatBoomerang
-  hatPrefab: {fileID: 2934927870779164746, guid: 4b0de9a4a38f4874b845e8e3afa817c6, type: 3}
+  hatPrefab: {fileID: 3031755508754413131, guid: dc87bc9bcf228954ea550c6d05764813, type: 3}
   hatSprite: {fileID: 21300000, guid: dd1cf97703f34ad40b8d1229f0f3e12d, type: 3}
   throwOrigin: {fileID: 7660419802241784173}
   originOffset: {x: 1, y: 0.6}
