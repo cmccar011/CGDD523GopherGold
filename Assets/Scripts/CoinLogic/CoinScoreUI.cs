@@ -72,19 +72,14 @@ public class CoinScoreUI : MonoBehaviour
         int index = System.Array.IndexOf(slotGophers, gopher);
         
         if (gopher == null || slotGophers == null)
-        {
             Debug.Log("gopher is null)");
-            return -1;
-        }
-        if (index >= 0)
-        {
+            return -1;       
+        if (index >= 0) 
             return index;
-        }
-        else
-        {
+        else  
             Debug.Log("gopher is null");
             return -1;
-        }
+        
     }
 
 
