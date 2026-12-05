@@ -137,15 +137,22 @@ public class CharacterSelection : MonoBehaviour
 
     public void StartGame()
     {
-        Gopher currentPlayer = new Gopher();
+        if (isPicked[0] == false && isPicked[1] == false && isPicked[2] == false && isPicked[3] == false)
+        {
+            choosePlayer.SetText("You must select a character.");
+        }
+        else
+        {
+            Gopher currentPlayer = new Gopher();
 
-        isStarted = true;
+            isStarted = true;
 
-        print(instance.activeRacers);
+            print(instance.activeRacers);
 
-        gameObject.GetComponent<PlayerInputManager>().enabled = false;
-        this.enabled = false;
-        SceneManager.LoadScene(2);
+            gameObject.GetComponent<PlayerInputManager>().enabled = false;
+            this.enabled = false;
+            SceneManager.LoadScene(2);
+        }
 
     }
 
