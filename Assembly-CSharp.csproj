@@ -132,6 +132,7 @@
     <Compile Include="Assets\Scripts\Camera Info\Billboard.cs" />
     <Compile Include="Assets\Exercise2 (523)\Assets\Exercises\Ex1_Arrays Lists\Scripts\Lists.cs" />
     <Compile Include="Assets\Exercise2 (523)\Assets\Exercises\EX4_InputSystem\Scripts\SetupManager.cs" />
+    <Compile Include="Assets\CoinCountVisibility.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
     <Compile Include="Assets\DOTween\Modules\DOTweenModulePhysics.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />

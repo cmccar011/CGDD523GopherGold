@@ -13,6 +13,11 @@ public class CoinScoreUI : MonoBehaviour
     public PlayerCoinCounter player2;
     public PlayerCoinCounter player3;
     public PlayerCoinCounter player4;
+    [Header("Score Containers (Optional)")]
+    public GameObject player1Container;
+    public GameObject player2Container;
+    public GameObject player3Container;
+    public GameObject player4Container;
 
     [Header("Score Text")]
     public TMP_Text player1Text;
@@ -41,6 +46,10 @@ public class CoinScoreUI : MonoBehaviour
             player3Text.text = player3.coinCount.ToString();
         if (player4 != null && player4Text != null)
             player4Text.text = player4.coinCount.ToString();
+        if (player1Container != null) player1Container.SetActive(player1 != null);
+        if (player2Container != null) player2Container.SetActive(player2 != null);
+        if (player3Container != null) player3Container.SetActive(player3 != null);
+        if (player4Container != null) player4Container.SetActive(player4 != null);
     }
 
     public void AssignPlayerCounter(Gopher gopher, PlayerCoinCounter counter, int fallbackIndex) //slot gophers array holds the gopher asset for
