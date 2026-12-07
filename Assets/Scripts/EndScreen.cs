@@ -49,7 +49,6 @@ public class EndScreen : MonoBehaviour
     public int goldPerCoin = 10000;
     public int[] placementBonus = { 50000, 40000, 25000, 15000 };
 
-    // Hardcoded character-to-color and win-sprite pairings
     private static readonly RacerProfile[] RacerProfiles =
     {
         new RacerProfile("Jane",  new Color(0.90f, 0.20f, 0.20f), s => s.janeRedwin),

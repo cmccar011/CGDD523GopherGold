@@ -7,15 +7,9 @@ using Unity.Cinemachine;
 
 public class SplitScreenCameraRig : MonoBehaviour
 {
-    [Header("Timing")]
-    [Tooltip("How many frames to wait after Start before building split-screen rigs")]
     [SerializeField] private int waitFrames = 5;
 
-    [Header("Audio")]
     [SerializeField] private bool onlyFirstRigListens = true;
-
-    [Header("Debug")]
-    [SerializeField] private bool debugLogs = true;
 
     private IEnumerator Start()
     {
@@ -33,13 +27,11 @@ public class SplitScreenCameraRig : MonoBehaviour
         var manager = GGameManager.instance;
         if (manager == null)
         {
-            if (debugLogs) Debug.LogWarning("[SplitScreen] GGameManager.instance is null.");
             return;
         }
 
         if (manager.playerList == null || manager.playerList.Count == 0)
         {
-            if (debugLogs) Debug.LogWarning("[SplitScreen] GGameManager.instance.playerList is null or empty.");
             return;
         }
 
@@ -50,21 +42,17 @@ public class SplitScreenCameraRig : MonoBehaviour
         {
             if (playerObj == null)
             {
-                if (debugLogs) Debug.LogWarning("[SplitScreen] Found null entry in playerList.");
                 continue;
             }
 
             if (!playerObj.activeInHierarchy)
             {
-                if (debugLogs) Debug.LogWarning($"[SplitScreen] '{playerObj.name}' in playerList is inactive in hierarchy.");
                 continue;
             }
 
-            // Look for a nested PlayerCameraRig child first; fall back to the object holding a Camera/CinemachineCamera
             Transform rigTransform = FindNestedCameraRig(playerObj.transform);
             if (rigTransform == null)
             {
-                if (debugLogs) Debug.LogWarning($"[SplitScreen] No camera rig found inside '{playerObj.name}'.");
                 continue;
             }
 
@@ -75,7 +63,6 @@ public class SplitScreenCameraRig : MonoBehaviour
         int count = entries.Count;
         if (count == 0)
         {
-            if (debugLogs) Debug.LogWarning("[SplitScreen] No active player camera rigs found from playerList.");
             return;
         }
 
@@ -88,10 +75,6 @@ public class SplitScreenCameraRig : MonoBehaviour
             ConfigureCamera(entry.rig, i, count);
             ConfigureCinemachine(entry.rig, entry.target, i);
 
-            if (debugLogs)
-            {
-                Debug.Log($"[SplitScreen] Configured '{entry.rig.name}' on '{entry.playerObj.name}' following '{entry.target.name}'");
-            }
         }
     }
 
@@ -113,7 +96,6 @@ public class SplitScreenCameraRig : MonoBehaviour
 
     private Transform ResolveFollowTarget(Transform playerRoot, Transform rigTransform)
     {
-        // Prefer a child that isn't the camera rig itself; otherwise fall back to playerRoot
         foreach (Transform child in playerRoot)
         {
             if (child != rigTransform && !child.name.StartsWith("PlayerCameraRig"))

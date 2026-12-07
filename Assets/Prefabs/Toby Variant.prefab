@@ -5444,12 +5444,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc0fc08d4b8988b4280c49694f1d755b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CartStatus
-  stunRenderer: {fileID: 0}
-  stunSpriteA: {fileID: 21300000, guid: 92e4a9923d599d441a385c199698deab, type: 3}
-  stunSpriteB: {fileID: 21300000, guid: ba2aca8869cd524419127c56ca0867b5, type: 3}
+  targetSpriteRenderer: {fileID: 0}
+  stunHitSprite: {fileID: 21300000, guid: 9a806856254a9944a898fd3c3d78ffc1, type: 3}
+  stunAltSprite: {fileID: 0}
   stunSpriteInterval: 0.3
   blinkHz: 8
   graceAfterStun: 0.5
+  blinkSpriteA: {fileID: 0}
+  blinkSpriteB: {fileID: 0}
 --- !u!114 &5974931087021094469
 MonoBehaviour:
   m_ObjectHideFlags: 0

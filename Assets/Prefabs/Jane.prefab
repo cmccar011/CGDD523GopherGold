@@ -29,7 +29,8 @@ Transform:
   m_LocalPosition: {x: 0.24, y: 3.06, z: 0.78}
   m_LocalScale: {x: 0.20999995, y: 0.20999995, z: 0.20999995}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 6118201366007388588}
   m_Father: {fileID: 1597607958738872867}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
 --- !u!212 &1479896906861393562
@@ -4953,12 +4954,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7525288151432557521}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 0.38, y: 3.28, z: 0.8}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.09523541, y: 1.0476205, z: -0.6666673}
+  m_LocalScale: {x: 0.85714304, y: 0.85714304, z: 0.85714304}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 1597607958738872867}
+  m_Father: {fileID: 240462695767273631}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
 --- !u!212 &2079909945487204898
 SpriteRenderer:
@@ -5089,9 +5090,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e8cea3253fb789e4ab963d4aebf0911d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 240462695767273631}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e8cea3253fb789e4ab963d4aebf0911d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6118201366007388588}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e8cea3253fb789e4ab963d4aebf0911d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8905484598224338734}
@@ -5506,12 +5504,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc0fc08d4b8988b4280c49694f1d755b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CartStatus
-  stunRenderer: {fileID: 0}
-  stunSpriteA: {fileID: 21300000, guid: bb372364d4d47c346b70af2fd7ad0e70, type: 3}
-  stunSpriteB: {fileID: 21300000, guid: dc8a75d54fd2e0a4ba2b90c0d05cb323, type: 3}
+  targetSpriteRenderer: {fileID: 0}
+  stunHitSprite: {fileID: 21300000, guid: 43515c6c3d80e3444819b8a071d4e9ef, type: 3}
+  stunAltSprite: {fileID: 21300000, guid: 43515c6c3d80e3444819b8a071d4e9ef, type: 3}
   stunSpriteInterval: 0.3
   blinkHz: 8
   graceAfterStun: 0.5
+  blinkSpriteA: {fileID: 21300000, guid: f42585caef2df864b866affa31260a92, type: 3}
+  blinkSpriteB: {fileID: 21300000, guid: be85e35929f87534288a432580f1885f, type: 3}
 --- !u!1001 &2535778111135262271
 PrefabInstance:
   m_ObjectHideFlags: 0
